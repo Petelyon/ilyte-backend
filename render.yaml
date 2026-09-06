@@ -1,0 +1,34 @@
+databases:
+  - name: lytepay-db
+    plan: free
+    databaseName: lytepay
+    user: lytepay
+
+services:
+  - type: web
+    name: lytepay-backend
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lytepay-db
+          property: connectionString
+      # Set this to your Vercel frontend URL after deploying it (comma-
+      # separated if you need more than one origin). Placeholder for now
+      # so the backend still starts — update it in the Render dashboard
+      # once you have the real frontend URL, then redeploy.
+      - key: CORS_ALLOWED_ORIGINS
+        value: "http://localhost:5173"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ENABLE_BACKGROUND_SCHEDULER
+        value: "true"
+      - key: PYTHON_VERSION
+        value: 3.12.3
