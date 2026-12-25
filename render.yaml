@@ -1,12 +1,12 @@
 databases:
-  - name: lytepay-db
+  - name: ilyte-db
     plan: free
-    databaseName: lytepay
-    user: lytepay
+    databaseName: ilyte
+    user: ilyte
 
 services:
   - type: web
-    name: lytepay-backend
+    name: ilyte-backend
     runtime: python
     plan: free
     buildCommand: "pip install -r requirements.txt"
@@ -18,7 +18,7 @@ services:
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: lytepay-db
+          name: ilyte-db
           property: connectionString
       # Set this to your Vercel frontend URL after deploying it (comma-
       # separated if you need more than one origin). Placeholder for now

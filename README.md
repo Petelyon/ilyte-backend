@@ -1,6 +1,6 @@
-# LytePay Backend (MVP)
+# iLyte Backend (MVP)
 
-A working FastAPI backend covering the parts of the LytePay concept that
+A working FastAPI backend covering the parts of the iLyte concept that
 are pure software — with several production-hardening passes applied on
 top of the original MVP (see "Hardening applied" below). Built and
 smoke-tested end-to-end, including concurrent-safety, idempotent
@@ -69,7 +69,7 @@ telemetry scheduler.
   idempotency), meters (linking, token purchase, auto-top-up), outages,
   merchant payments, and rate limiting. Run with `pytest`. Each test
   gets its own throwaway SQLite database, so tests don't interfere with
-  each other or with your dev `lytepay.db`.
+  each other or with your dev `ilyte.db`.
 - **Production secret-key guard** (`app/config.py`) — the app refuses
   to start if `ENVIRONMENT=production` and `SECRET_KEY` is still the
   placeholder value, so a misconfigured deploy fails loudly at startup
@@ -101,7 +101,7 @@ Run the test suite with:
 pytest
 ```
 
-Default database is SQLite (`lytepay.db`, file created by the first
+Default database is SQLite (`ilyte.db`, file created by the first
 migration). For Postgres, set `DATABASE_URL` in `.env` — see
 `.env.example` for every setting the app reads, with comments.
 
