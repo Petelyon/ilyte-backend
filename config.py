@@ -46,6 +46,18 @@ class Settings(BaseSettings):
         return [origin.strip() for origin in self.cors_allowed_origins.split(",") if origin.strip()]
 
     @model_validator(mode="after")
+    def _pin_postgres_driver(self) -> "Settings":
+        # Hosts hand out "postgres://" or "postgresql://" URLs. Newer
+        # SQLAlchemy versions default those to the psycopg v3 driver, but
+        # this project installs psycopg2 — so name the driver explicitly.
+        url = self.database_url
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                self.database_url = "postgresql+psycopg2://" + url[len(prefix):]
+                break
+        return self
+
+    @model_validator(mode="after")
     def _refuse_placeholder_secret_in_production(self) -> "Settings":
         if self.environment == "production" and self.secret_key == PLACEHOLDER_SECRET_KEY:
             raise ValueError(
